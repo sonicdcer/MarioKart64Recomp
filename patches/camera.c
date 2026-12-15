@@ -1205,4 +1205,59 @@ RECOMP_PATCH void render_player_four_3p_4p_screen(void) {
 }
 #endif
 
+// Handle widescreen for fades
+#if 1
+RECOMP_PATCH void func_8009CA6C(s32 arg0) {
+    s32 var_a1;
+
+    if ((arg0 == 4) || ((find_menu_items(0x000000AA) == NULL) && (find_menu_items(0x000000AB) == NULL) &&
+                        (find_menu_items(0x000000B9) == NULL) && (find_menu_items(0x000000BA) == NULL) &&
+                        (find_menu_items(0x000000AC) == NULL) && (find_menu_items(0x000000B0) == NULL))) {
+        var_a1 = 0;
+        gSPDisplayList(gDisplayListHead++, (Gfx*) 0x0D0076F8);
+        if ((arg0 != 4) && (gIsGamePaused != 0)) {
+            var_a1 = 1;
+        }
+
+        // @recomp: stretch the fade box
+        if (arg0 != 4) {
+            gEXSetRectAspect(gDisplayListHead++, G_EX_ASPECT_STRETCH);
+        }
+
+        // @recomp: use break instead of return
+        switch (D_8018E7AC[arg0]) {
+            case 1:
+                func_8009CDDC(arg0, var_a1);
+                break;
+            case 2:
+                func_8009D958(arg0, var_a1);
+                break;
+            case 3:
+                func_8009DB8C();
+                break;
+            case 4:
+                func_8009DAA8();
+                break;
+            case 5:
+                func_8009D998(arg0);
+                break;
+            case 7:
+                func_8009D978(arg0, var_a1);
+                break;
+            case 8:
+                func_8009CDFC(arg0, var_a1);
+                break;
+            case 0:
+            default:
+                break;
+        }
+
+        // @recomp: restore
+        if (arg0 != 4) {
+            gEXSetRectAspect(gDisplayListHead++, G_EX_ASPECT_AUTO);
+        }
+    }
+}
+#endif
+
 #endif // GLOBAL
