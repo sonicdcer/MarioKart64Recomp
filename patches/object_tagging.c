@@ -233,6 +233,33 @@ RECOMP_PATCH void func_80053D74(s32 objectIndex, UNUSED s32 arg1, s32 vertexInde
 }
 #endif
 
+// Battle balloons
+RECOMP_PATCH void func_8006BA94(Player* player, s8 playerIndex, s8 arg2) {
+    if (gPlayerBalloonStatus[playerIndex][0] != BALLOON_STATUS_GONE) {
+        // @recomp Tag the transform.
+        gEXMatrixGroupDecomposedNormal(gDisplayListHead++, (u32) &gPlayerBalloonStatus[playerIndex][0] << 8 | arg2,
+                                       G_EX_PUSH, G_MTX_MODELVIEW, G_EX_EDIT_ALLOW);
+        render_battle_balloon(player, playerIndex, 0, arg2);
+        // @recomp Pop the transform id.
+        gEXPopMatrixGroup(gDisplayListHead++, G_MTX_MODELVIEW);
+    }
+    if (gPlayerBalloonStatus[playerIndex][1] != BALLOON_STATUS_GONE) { // @recomp Tag the transform.
+        gEXMatrixGroupDecomposedNormal(gDisplayListHead++, (u32) &gPlayerBalloonStatus[playerIndex][1] << 8 | arg2,
+                                       G_EX_PUSH, G_MTX_MODELVIEW, G_EX_EDIT_ALLOW);
+        render_battle_balloon(player, playerIndex, 1, arg2);
+        // @recomp Pop the transform id.
+        gEXPopMatrixGroup(gDisplayListHead++, G_MTX_MODELVIEW);
+    }
+    if (gPlayerBalloonStatus[playerIndex][2] != BALLOON_STATUS_GONE) {
+        // @recomp Tag the transform.
+        gEXMatrixGroupDecomposedNormal(gDisplayListHead++, (u32) &gPlayerBalloonStatus[playerIndex][2] << 8 | arg2,
+                                       G_EX_PUSH, G_MTX_MODELVIEW, G_EX_EDIT_ALLOW);
+        render_battle_balloon(player, playerIndex, 2, arg2);
+        // @recomp Pop the transform id.
+        gEXPopMatrixGroup(gDisplayListHead++, G_MTX_MODELVIEW);
+    }
+}
+
 // Ceremony balloons
 #if 1
 RECOMP_PATCH void balloon_update(CeremonyActor* actor) {

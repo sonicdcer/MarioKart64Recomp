@@ -858,4 +858,5 @@ extern f32 D_800EA130[8];
 extern s32 D_8018D2A4;
 extern s32 D_800E5618[];
 extern s32 gGPCurrentRaceRankByPlayerId[];
+extern u16 gPlayerBalloonStatus[8][3];
 #endif
