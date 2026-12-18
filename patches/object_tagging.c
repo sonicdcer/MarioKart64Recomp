@@ -1875,9 +1875,10 @@ RECOMP_PATCH void render_object_smoke_particles(s32 cameraId) {
                 } else {
                     func_8008A364(objectIndex, cameraId, 0x4000U, 0x000001F4);
                 }
-                if (is_obj_flag_status_active(objectIndex, VISIBLE) != 0) {
+                // @recomp: Set smoke particles to be always visible.
+                // if (is_obj_flag_status_active(objectIndex, VISIBLE) != 0) {
                     func_8005477C(objectIndex, object->unk_0D8, sp54->pos);
-                }
+                // }
             }
         }
         // @recomp Pop the transform id.
