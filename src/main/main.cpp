@@ -375,7 +375,8 @@ std::vector<recomp::GameEntry> supported_games = {
         .display_name = "Mario Kart 64",
         .game_id = u8"mk64.us",
         .mod_game_id = "mk64",
-        .save_type = recomp::SaveType::Eep4k,
+        // MK64 vanilla only needs 4k eeprom, some mods could use more, so increase it here
+        .save_type = recomp::SaveType::Eep16k,
         .thumbnail_bytes = std::span<const char>(icon_bytes),
         .is_enabled = true,
         .entrypoint_address = get_entrypoint_address(),
