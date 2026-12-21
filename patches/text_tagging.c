@@ -16,15 +16,36 @@ RECOMP_PATCH void print_text_mode_1(s32 column, s32 row, char* text, s32 trackin
 #endif
 
 #if 1
+
+// FNV-1a hashing
+static u32 hash_text(const char* text) {
+    u32 hash = 0x811c9dc5;
+    u32 addr = (u32) text;
+
+    for (s32 i = 0; i < 4; i++) {
+        hash ^= (addr >> (i * 8)) & 0xFF;
+        hash *= 0x01000193;
+    }
+
+    while (*text != 0) {
+        hash ^= (u8) *text++;
+        hash *= 0x01000193;
+    }
+    return hash;
+}
+
 RECOMP_PATCH void print_text0(s32 column, s32 row, char* text, s32 tracking, f32 scaleX, f32 scaleY, s32 mode) {
     s32 stringWidth = 0;
     s32 glyphIndex;
+    // @recomp
+    u32 hash = hash_text(text);
+    u32 i = 0;
 
     gSPDisplayList(gDisplayListHead++, (u8*) 0x020077A8);
     if (*text != 0) {
         do {
             // @recomp Tag the transform.
-            gEXMatrixGroupDecomposed(gDisplayListHead++, TAG_LETTER(text), G_EX_PUSH, G_MTX_MODELVIEW,
+            gEXMatrixGroupDecomposed(gDisplayListHead++, TAG_TEXT_LETTER(hash, i++), G_EX_PUSH, G_MTX_MODELVIEW,
                                      G_EX_COMPONENT_AUTO, G_EX_COMPONENT_AUTO, G_EX_COMPONENT_AUTO,
                                      G_EX_COMPONENT_INTERPOLATE, G_EX_COMPONENT_INTERPOLATE, G_EX_COMPONENT_SKIP,
                                      G_EX_COMPONENT_INTERPOLATE, G_EX_ORDER_LINEAR, G_EX_EDIT_ALLOW,
@@ -41,6 +62,7 @@ RECOMP_PATCH void print_text0(s32 column, s32 row, char* text, s32 tracking, f32
             } else if ((glyphIndex != -2) && (glyphIndex == -1)) {
                 stringWidth += tracking + 7;
             } else {
+                gEXPopMatrixGroup(gDisplayListHead++, G_MTX_MODELVIEW); // @recomp
                 gSPDisplayList(gDisplayListHead++, (u8*) 0x020077D8);
                 return;
             }
@@ -64,6 +86,9 @@ RECOMP_PATCH void print_text1(s32 column, s32 row, char* text, s32 tracking, f32
     s32 stringWidth = 0;
     s32 glyphIndex;
     s32 sp60;
+    // @recomp
+    u32 hash = hash_text(text);
+    u32 i = 0;
 
     while (*temp_string != 0) {
         glyphIndex = char_to_glyph_index(temp_string);
@@ -106,7 +131,7 @@ RECOMP_PATCH void print_text1(s32 column, s32 row, char* text, s32 tracking, f32
     gSPDisplayList(gDisplayListHead++, (u8*) 0x020077A8);
     while (*text != 0) {
         // @recomp Tag the transform.
-        gEXMatrixGroupDecomposed(gDisplayListHead++, TAG_LETTER(text), G_EX_PUSH, G_MTX_MODELVIEW, G_EX_COMPONENT_AUTO,
+        gEXMatrixGroupDecomposed(gDisplayListHead++, TAG_TEXT_LETTER(hash, i++), G_EX_PUSH, G_MTX_MODELVIEW, G_EX_COMPONENT_AUTO,
                                  G_EX_COMPONENT_AUTO, G_EX_COMPONENT_AUTO, G_EX_COMPONENT_INTERPOLATE,
                                  G_EX_COMPONENT_INTERPOLATE, G_EX_COMPONENT_SKIP, G_EX_COMPONENT_INTERPOLATE,
                                  G_EX_ORDER_LINEAR, G_EX_EDIT_ALLOW, G_EX_COMPONENT_SKIP, G_EX_COMPONENT_SKIP);
@@ -120,6 +145,7 @@ RECOMP_PATCH void print_text1(s32 column, s32 row, char* text, s32 tracking, f32
         } else if ((glyphIndex != -2) && (glyphIndex == -1)) {
             column = column + (s32) ((tracking + 7) * scaleX);
         } else {
+            gEXPopMatrixGroup(gDisplayListHead++, G_MTX_MODELVIEW); // @recomp
             gSPDisplayList(gDisplayListHead++, (u8*) 0x020077D8);
             return;
         }
@@ -139,12 +165,15 @@ RECOMP_PATCH void print_text2(s32 column, s32 row, char* text, s32 tracking, f32
     MenuTexture* glyphTexture;
     s32 characterWidth;
     s32 glyphIndex;
+    // @recomp
+    u32 hash = hash_text(text);
+    u32 i = 0;
 
     gSPDisplayList(gDisplayListHead++, (u8*) 0x020077A8);
     if (*text != 0) {
         do {
             // @recomp Tag the transform.
-            gEXMatrixGroupDecomposed(gDisplayListHead++, TAG_LETTER(text), G_EX_PUSH, G_MTX_MODELVIEW,
+            gEXMatrixGroupDecomposed(gDisplayListHead++, TAG_TEXT_LETTER(hash, i++), G_EX_PUSH, G_MTX_MODELVIEW,
                                      G_EX_COMPONENT_AUTO, G_EX_COMPONENT_AUTO, G_EX_COMPONENT_AUTO,
                                      G_EX_COMPONENT_INTERPOLATE, G_EX_COMPONENT_INTERPOLATE, G_EX_COMPONENT_SKIP,
                                      G_EX_COMPONENT_INTERPOLATE, G_EX_ORDER_LINEAR, G_EX_EDIT_ALLOW,
@@ -166,6 +195,7 @@ RECOMP_PATCH void print_text2(s32 column, s32 row, char* text, s32 tracking, f32
             } else if ((glyphIndex != -2) && (glyphIndex == -1)) {
                 column = column + (s32) ((tracking + 7) * scaleX);
             } else {
+                gEXPopMatrixGroup(gDisplayListHead++, G_MTX_MODELVIEW); // @recomp
                 gSPDisplayList(gDisplayListHead++, (u8*) 0x020077D8);
                 return;
             }
