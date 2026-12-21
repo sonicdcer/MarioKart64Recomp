@@ -278,7 +278,7 @@ if (CMAKE_SYSTEM_NAME MATCHES "Linux")
     find_package(SDL2 REQUIRED)
     find_package(X11 REQUIRED)
 
-    add_compile_definitions("PLUME_SDL_VULKAN_ENABLED")
+    add_compile_definitions("PLUME_SDL2_VULKAN_ENABLED")
     add_compile_definitions("RT64_SDL_WINDOW_VULKAN")
 
     message(STATUS "SDL2_FOUND = ${SDL2_FOUND}")
