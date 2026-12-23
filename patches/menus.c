@@ -1240,3 +1240,64 @@ RECOMP_PATCH void func_800A70E8(MenuItem* arg0) {
         gEXSetRectAlign(gDisplayListHead++, G_EX_ORIGIN_NONE, G_EX_ORIGIN_NONE, 0, 0, 0, 0);
     }
 }
+
+#define MENU_TRANSITION_EXTRA_FRAMES 20
+
+#if 1
+RECOMP_PATCH void func_8009D77C(s32 arg0, s32 arg1, s32 arg2) {
+    s16 var_ra;
+    s16 var_t3;
+    s16 var_t4;
+    s32 temp_t8;
+    s32 temp_v1;
+    s32 var_t2;
+    s32 someMath0;
+    s32 someMath1;
+    RGBA16* temp_v0_2;
+    s32 sp44;
+    UNUSED s32 stackPadding0;
+    (void)stackPadding0;
+
+    // @recomp Extra frames to wait before the next menu is loaded.
+    u32 extraFrames = (gGamestate == 0) ? MENU_TRANSITION_EXTRA_FRAMES : 0;
+
+    if ((gModeSelection == 0) || (gModeSelection == 1)) {
+        var_t3 = D_8018E7E8[arg0].x;
+        var_t4 = D_8018E7E8[arg0].y;
+        var_ra = D_8018E810[arg0].x;
+        sp44 = D_8018E810[arg0].y;
+    } else if (arg0 >= 4) {
+        var_t3 = D_8018E7E8[arg0].x;
+        var_t4 = D_8018E7E8[arg0].y;
+        var_ra = D_8018E810[arg0].x;
+        sp44 = D_8018E810[arg0].y;
+    } else {
+        var_t3 = D_8015F480[arg0].screenStartX;
+        var_t4 = D_8015F480[arg0].screenStartY;
+        var_ra = D_8015F480[arg0].screenWidth;
+        sp44 = D_8015F480[arg0].screenHeight;
+    }
+    var_t2 = (D_8018E7D0[arg0] * 0xFF) / D_8018E7B8[arg0];
+    if (var_t2 >= 0x100) {
+        var_t2 = 0x000000FF;
+    }
+    temp_v1 = var_ra / 2;
+    temp_t8 = sp44 / 2;
+    temp_v0_2 = &D_800E7AE8[arg2];
+    // Why does it have to written like this to match?
+    someMath0 = temp_v1;
+    someMath0 += var_t3;
+    someMath1 = temp_t8;
+    someMath1 += var_t4;
+    gDisplayListHead = draw_box(gDisplayListHead, var_t3 - temp_v1, var_t4 - temp_t8, someMath0, someMath1,
+                                temp_v0_2->red, temp_v0_2->green, temp_v0_2->blue, var_t2);
+    if (arg1 == 0) {
+        D_8018E7D0[arg0]++;
+        // @recomp Wait the extra frames on the black screen before the next menu is loaded.
+        // if ((D_8018E7B8[arg0] + 1) < D_8018E7D0[arg0]) {
+        if ((D_8018E7B8[arg0] + 1 + extraFrames) < D_8018E7D0[arg0]) {
+            func_8009CE64(arg0);
+        }
+    }
+}
+#endif
