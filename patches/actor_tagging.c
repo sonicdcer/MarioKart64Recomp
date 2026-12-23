@@ -25,15 +25,16 @@ RECOMP_PATCH void render_actor_item_box(Camera* camera, struct ItemBox* item_box
     f32 temp_f2_2;
     f32 someMultiplier;
 
-    // @recomp Tag the transform.
-    gEXMatrixGroupDecomposed(gDisplayListHead++, TAG_ITEM_ADDR(item_box), G_EX_PUSH, G_MTX_MODELVIEW,
-                             G_EX_COMPONENT_AUTO, G_EX_COMPONENT_AUTO, G_EX_COMPONENT_AUTO, G_EX_COMPONENT_INTERPOLATE,
-                             G_EX_COMPONENT_INTERPOLATE, G_EX_COMPONENT_SKIP, G_EX_COMPONENT_INTERPOLATE,
-                             G_EX_ORDER_AUTO, G_EX_EDIT_ALLOW, G_EX_COMPONENT_SKIP, G_EX_COMPONENT_SKIP);
-
     temp_f0 = is_within_render_distance(camera->pos, item_box->pos, camera->rot[1], 0.0f, gCameraZoom[camera - camera1],
                                         4000000.0f);
     if (!(temp_f0 < 0.0f) && !(600000.0f < temp_f0)) {
+        // @recomp Tag the transform.
+        gEXMatrixGroupDecomposed(gDisplayListHead++, TAG_ITEM_ADDR(item_box), G_EX_PUSH, G_MTX_MODELVIEW,
+                                 G_EX_COMPONENT_AUTO, G_EX_COMPONENT_AUTO, G_EX_COMPONENT_AUTO,
+                                 G_EX_COMPONENT_INTERPOLATE, G_EX_COMPONENT_INTERPOLATE, G_EX_COMPONENT_SKIP,
+                                 G_EX_COMPONENT_INTERPOLATE, G_EX_ORDER_AUTO, G_EX_EDIT_ALLOW, G_EX_COMPONENT_SKIP,
+                                 G_EX_COMPONENT_SKIP);
+
         if ((item_box->state == 2) && (temp_f0 < 100000.0f)) {
             someRot[0] = 0;
             someRot[1] = item_box->rot[1];
@@ -44,6 +45,8 @@ RECOMP_PATCH void render_actor_item_box(Camera* camera, struct ItemBox* item_box
             mtxf_pos_rotation_xyz(someMatrix1, someVec2, someRot);
 
             if (!render_set_position(someMatrix1, 0)) {
+                // @recomp Pop the transform id.
+                gEXPopMatrixGroup(gDisplayListHead++, G_MTX_MODELVIEW);
                 return;
             }
 
@@ -54,10 +57,12 @@ RECOMP_PATCH void render_actor_item_box(Camera* camera, struct ItemBox* item_box
             mtxf_pos_rotation_xyz(someMatrix1, someVec2, someRot);
 
             if (!render_set_position(someMatrix1, 0)) {
+                // @recomp Pop the transform id.
+                gEXPopMatrixGroup(gDisplayListHead++, G_MTX_MODELVIEW);
                 return;
             }
 
-            // Normal state
+            // @recomp: Normal state
             gDPSetTextureLUT(gDisplayListHead++, G_TT_NONE);
             gSPDisplayList(gDisplayListHead++, (u8*) 0x0d003008);
             gDPSetTextureLUT(gDisplayListHead++, G_TT_RGBA16);
@@ -66,8 +71,11 @@ RECOMP_PATCH void render_actor_item_box(Camera* camera, struct ItemBox* item_box
             mtxf_pos_rotation_xyz(someMatrix1, item_box->pos, item_box->rot);
 
             if (!render_set_position(someMatrix1, 0)) {
+                // @recomp Pop the transform id.
+                gEXPopMatrixGroup(gDisplayListHead++, G_MTX_MODELVIEW);
                 return;
             }
+            // @recomp
             gDPSetTextureLUT(gDisplayListHead++, G_TT_NONE);
             gSPDisplayList(gDisplayListHead++, (u8*) 0x0d003008);
             gDPSetTextureLUT(gDisplayListHead++, G_TT_RGBA16);
@@ -76,11 +84,14 @@ RECOMP_PATCH void render_actor_item_box(Camera* camera, struct ItemBox* item_box
             mtxf_pos_rotation_xyz(someMatrix1, item_box->pos, item_box->rot);
 
             if (!render_set_position(someMatrix1, 0)) {
+                // @recomp Pop the transform id.
+                gEXPopMatrixGroup(gDisplayListHead++, G_MTX_MODELVIEW);
                 return;
             }
 
             gSPClearGeometryMode(gDisplayListHead++, G_LIGHTING);
             gDPSetCombineMode(gDisplayListHead++, G_CC_MODULATEIA, G_CC_MODULATEIA);
+            // @recomp: disable opaque rotation change
             // if ((item_box->rot[1] < 0xAA1) && (item_box->rot[1] > 0)) {
             //     gDPSetRenderMode(gDisplayListHead++, G_RM_AA_ZB_OPA_SURF, G_RM_AA_ZB_OPA_SURF2);
             // } else if ((item_box->rot[1] >= 0x6AA5) && (item_box->rot[1] < 0x754E)) {
@@ -119,6 +130,8 @@ RECOMP_PATCH void render_actor_item_box(Camera* camera, struct ItemBox* item_box
             add_translate_mat4_vec3f(someMatrix1, someMatrix2, someVec1);
 
             if (!render_set_position(someMatrix2, 0)) {
+                // @recomp Pop the transform id.
+                gEXPopMatrixGroup(gDisplayListHead++, G_MTX_MODELVIEW);
                 return;
             }
 
@@ -131,6 +144,8 @@ RECOMP_PATCH void render_actor_item_box(Camera* camera, struct ItemBox* item_box
             add_translate_mat4_vec3f(someMatrix1, someMatrix2, someVec1);
 
             if (!render_set_position(someMatrix2, 0)) {
+                // @recomp Pop the transform id.
+                gEXPopMatrixGroup(gDisplayListHead++, G_MTX_MODELVIEW);
                 return;
             }
 
@@ -142,6 +157,8 @@ RECOMP_PATCH void render_actor_item_box(Camera* camera, struct ItemBox* item_box
             add_translate_mat4_vec3f(someMatrix1, someMatrix2, someVec1);
 
             if (!render_set_position(someMatrix2, 0)) {
+                // @recomp Pop the transform id.
+                gEXPopMatrixGroup(gDisplayListHead++, G_MTX_MODELVIEW);
                 return;
             }
 
@@ -157,6 +174,8 @@ RECOMP_PATCH void render_actor_item_box(Camera* camera, struct ItemBox* item_box
             add_translate_mat4_vec3f(someMatrix1, someMatrix2, someVec1);
 
             if (!render_set_position(someMatrix2, 0)) {
+                // @recomp Pop the transform id.
+                gEXPopMatrixGroup(gDisplayListHead++, G_MTX_MODELVIEW);
                 return;
             }
 
@@ -168,6 +187,8 @@ RECOMP_PATCH void render_actor_item_box(Camera* camera, struct ItemBox* item_box
             add_translate_mat4_vec3f(someMatrix1, someMatrix2, someVec1);
 
             if (!render_set_position(someMatrix2, 0)) {
+                // @recomp Pop the transform id.
+                gEXPopMatrixGroup(gDisplayListHead++, G_MTX_MODELVIEW);
                 return;
             }
 
@@ -178,6 +199,8 @@ RECOMP_PATCH void render_actor_item_box(Camera* camera, struct ItemBox* item_box
             add_translate_mat4_vec3f(someMatrix1, someMatrix2, someVec1);
 
             if (!render_set_position(someMatrix2, 0)) {
+                // @recomp Pop the transform id.
+                gEXPopMatrixGroup(gDisplayListHead++, G_MTX_MODELVIEW);
                 return;
             }
 
@@ -185,9 +208,10 @@ RECOMP_PATCH void render_actor_item_box(Camera* camera, struct ItemBox* item_box
             gSPSetGeometryMode(gDisplayListHead++, G_CULL_BACK);
         }
         gSPTexture(gDisplayListHead++, 0xFFFF, 0xFFFF, 0, G_TX_RENDERTILE, G_ON);
+
+        // @recomp Pop the transform id.
+        gEXPopMatrixGroup(gDisplayListHead++, G_MTX_MODELVIEW);
     }
-    // @recomp Pop the transform id.
-    gEXPopMatrixGroup(gDisplayListHead++, G_MTX_MODELVIEW);
 }
 #endif
 
@@ -213,11 +237,6 @@ RECOMP_PATCH void render_actor_fake_item_box(Camera* camera, struct FakeItemBox*
     f32 temp_f2_2;
     f32 someMultiplier;
 
-    gEXMatrixGroupDecomposed(gDisplayListHead++, TAG_ITEM_ADDR(fakeItemBox), G_EX_PUSH, G_MTX_MODELVIEW,
-                             G_EX_COMPONENT_AUTO, G_EX_COMPONENT_AUTO, G_EX_COMPONENT_AUTO, G_EX_COMPONENT_INTERPOLATE,
-                             G_EX_COMPONENT_INTERPOLATE, G_EX_COMPONENT_SKIP, G_EX_COMPONENT_INTERPOLATE,
-                             G_EX_ORDER_AUTO, G_EX_EDIT_ALLOW, G_EX_COMPONENT_SKIP, G_EX_COMPONENT_SKIP);
-
     if (is_within_render_distance(camera->pos, fakeItemBox->pos, camera->rot[1], 2500.0f, gCameraZoom[camera - camera1],
                                   1000000.0f) < 0) {
         actor_not_rendered(camera, (struct Actor*) fakeItemBox);
@@ -233,6 +252,13 @@ RECOMP_PATCH void render_actor_fake_item_box(Camera* camera, struct FakeItemBox*
     }
 
     actor_rendered(camera, (struct Actor*) fakeItemBox);
+
+    // @recomp tag the transform
+    gEXMatrixGroupDecomposed(gDisplayListHead++, TAG_ITEM_ADDR(fakeItemBox), G_EX_PUSH, G_MTX_MODELVIEW,
+                             G_EX_COMPONENT_AUTO, G_EX_COMPONENT_AUTO, G_EX_COMPONENT_AUTO, G_EX_COMPONENT_INTERPOLATE,
+                             G_EX_COMPONENT_INTERPOLATE, G_EX_COMPONENT_SKIP, G_EX_COMPONENT_INTERPOLATE,
+                             G_EX_ORDER_AUTO, G_EX_EDIT_ALLOW, G_EX_COMPONENT_SKIP, G_EX_COMPONENT_SKIP);
+
     someRot[0] = 0;
     someRot[1] = fakeItemBox->rot[1];
     someRot[2] = 0;
@@ -241,8 +267,12 @@ RECOMP_PATCH void render_actor_fake_item_box(Camera* camera, struct FakeItemBox*
 
     if (fakeItemBox->state != 2) {
         if (!render_set_position(someMatrix2, 0)) {
+            // @recomp Pop the transform id.
+            gEXPopMatrixGroup(gDisplayListHead++, G_MTX_MODELVIEW);
             return;
         }
+
+        // @recomp: disable texture lut
         gDPSetTextureLUT(gDisplayListHead++, G_TT_NONE);
         gSPDisplayList(gDisplayListHead++, (Gfx*) 0xd002f80);
         gDPSetTextureLUT(gDisplayListHead++, G_TT_RGBA16);
@@ -250,11 +280,14 @@ RECOMP_PATCH void render_actor_fake_item_box(Camera* camera, struct FakeItemBox*
         mtxf_scale(someMatrix2, fakeItemBox->sizeScaling);
 
         if (!render_set_position(someMatrix2, 0)) {
+            // @recomp Pop the transform id.
+            gEXPopMatrixGroup(gDisplayListHead++, G_MTX_MODELVIEW);
             return;
         }
 
         gSPClearGeometryMode(gDisplayListHead++, G_LIGHTING);
         gDPSetCombineMode(gDisplayListHead++, G_CC_MODULATEIA, G_CC_MODULATEIA);
+        // @recomp disable opaque rotation changes
         // if ((fakeItemBox->rot[1] < 0xAA1) && (fakeItemBox->rot[1] > 0)) {
         //     gDPSetRenderMode(gDisplayListHead++, G_RM_AA_ZB_OPA_SURF, G_RM_AA_ZB_OPA_SURF2);
         // } else if ((fakeItemBox->rot[1] >= 0x6AA5) && (fakeItemBox->rot[1] < 0x754E)) {
@@ -292,6 +325,8 @@ RECOMP_PATCH void render_actor_fake_item_box(Camera* camera, struct FakeItemBox*
         add_translate_mat4_vec3f(someMatrix2, someMatrix3, someVec);
 
         if (!render_set_position(someMatrix3, 0)) {
+            // @recomp Pop the transform id.
+            gEXPopMatrixGroup(gDisplayListHead++, G_MTX_MODELVIEW);
             return;
         }
 
@@ -304,6 +339,8 @@ RECOMP_PATCH void render_actor_fake_item_box(Camera* camera, struct FakeItemBox*
         add_translate_mat4_vec3f(someMatrix2, someMatrix3, someVec);
 
         if (!render_set_position(someMatrix3, 0)) {
+            // @recomp Pop the transform id.
+            gEXPopMatrixGroup(gDisplayListHead++, G_MTX_MODELVIEW);
             return;
         }
 
@@ -315,6 +352,8 @@ RECOMP_PATCH void render_actor_fake_item_box(Camera* camera, struct FakeItemBox*
         add_translate_mat4_vec3f(someMatrix2, someMatrix3, someVec);
 
         if (!render_set_position(someMatrix3, 0)) {
+            // @recomp Pop the transform id.
+            gEXPopMatrixGroup(gDisplayListHead++, G_MTX_MODELVIEW);
             return;
         }
 
@@ -330,6 +369,8 @@ RECOMP_PATCH void render_actor_fake_item_box(Camera* camera, struct FakeItemBox*
         add_translate_mat4_vec3f(someMatrix2, someMatrix3, someVec);
 
         if (!render_set_position(someMatrix3, 0)) {
+            // @recomp Pop the transform id.
+            gEXPopMatrixGroup(gDisplayListHead++, G_MTX_MODELVIEW);
             return;
         }
 
@@ -341,6 +382,8 @@ RECOMP_PATCH void render_actor_fake_item_box(Camera* camera, struct FakeItemBox*
         add_translate_mat4_vec3f(someMatrix2, someMatrix3, someVec);
 
         if (!render_set_position(someMatrix3, 0)) {
+            // @recomp Pop the transform id.
+            gEXPopMatrixGroup(gDisplayListHead++, G_MTX_MODELVIEW);
             return;
         }
 
@@ -351,6 +394,8 @@ RECOMP_PATCH void render_actor_fake_item_box(Camera* camera, struct FakeItemBox*
         add_translate_mat4_vec3f(someMatrix2, someMatrix3, someVec);
 
         if (!render_set_position(someMatrix3, 0)) {
+            // @recomp Pop the transform id.
+            gEXPopMatrixGroup(gDisplayListHead++, G_MTX_MODELVIEW);
             return;
         }
 
@@ -359,103 +404,5 @@ RECOMP_PATCH void render_actor_fake_item_box(Camera* camera, struct FakeItemBox*
     }
     // @recomp Pop the transform id.
     gEXPopMatrixGroup(gDisplayListHead++, G_MTX_MODELVIEW);
-}
-#endif
-
-#if 0
-RECOMP_PATCH void func_80068DA0(Player* player, UNUSED s8 arg1, UNUSED f32 arg2, s8 arg3, s8 arg4) {
-    Vec3f sp9C;
-    Vec3s sp94;
-
-    if ((player->unk_258[20 + arg4].unk_01C == 1) && ((s32) player->animFrameSelector[arg3] < 0xD)) {
-        sp9C[1] = (player->pos[1] - 3.0f) + player->unk_258[20 + arg4].unk_000[1];
-        sp9C[2] = player->pos[2] + (coss(player->unk_048[arg3]) * -10.0f);
-        sp9C[0] = player->pos[0] + (sins(player->unk_048[arg3]) * -10.0f);
-        sp94[0] = 0;
-        sp94[1] = player->unk_048[arg3];
-        sp94[2] = 0;
-        func_800652D4(sp9C, sp94, player->unk_258[20 + arg4].unk_00C * player->size);
-        gSPDisplayList(gDisplayListHead++, (Gfx*)0x0D008C90);
-        gDPLoadTLUT_pal256(gDisplayListHead++, (Gfx*)0x800E52D0);
-        gDPSetTextureLUT(gDisplayListHead++, G_TT_RGBA16);
-        gDPLoadTextureBlock(gDisplayListHead++, (Gfx*)0x8018D4A4, G_IM_FMT_CI, G_IM_SIZ_8b, 64, 32, 0,
-                            G_TX_NOMIRROR | G_TX_WRAP, G_TX_NOMIRROR | G_TX_WRAP, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD,
-                            G_TX_NOLOD);
-        gSPVertex(gDisplayListHead++, (Gfx*)0x800E8B80, 4, 0);
-        gSPDisplayList(gDisplayListHead++, (Gfx*)0xd008c78);
-        gDPLoadTextureBlock(gDisplayListHead++, (Gfx*)0x8018D4A8, G_IM_FMT_CI, G_IM_SIZ_8b, 64, 32, 0,
-                            G_TX_NOMIRROR | G_TX_WRAP, G_TX_NOMIRROR | G_TX_WRAP, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD,
-                            G_TX_NOLOD);
-        gSPVertex(gDisplayListHead++, (Gfx*)0x800E8BC0, 4, 0);
-        gSPDisplayList(gDisplayListHead++, (Gfx*)0x0D008DA0);
-        gDPSetTextureLUT(gDisplayListHead++, G_TT_NONE);
-        gMatrixEffectCount += 1;
-    }
-}
-#endif
-
-#if 0
-RECOMP_PATCH void func_80067964(Player* player, UNUSED s8 arg1, f32 arg2, UNUSED s8 arg3, s8 arg4) {
-    Vec3f sp9C;
-    Vec3s sp94;
-
-    if (player->unk_258[20 + arg4].unk_01C == 1) {
-        sp9C[0] = player->unk_258[20 + arg4].unk_000[0];
-        sp9C[1] = player->unk_258[20 + arg4].unk_000[1];
-        sp9C[2] = player->unk_258[20 + arg4].unk_000[2];
-        sp94[0] = 0;
-        sp94[1] = player->unk_258[20 + arg4].unk_020;
-        sp94[2] = 0;
-        func_800652D4(sp9C, sp94, player->size * arg2);
-        gSPDisplayList(gDisplayListHead++, (Gfx*)0x0D008C90);
-        gSPClearGeometryMode(gDisplayListHead++, G_CULL_BOTH);
-        gDPLoadTLUT_pal256(gDisplayListHead++, (Gfx*)0x800E52D0);
-        gDPSetTextureLUT(gDisplayListHead++, G_TT_RGBA16);
-        gDPLoadTextureBlock(gDisplayListHead++, (Gfx*)0x8018D4AC, G_IM_FMT_CI, G_IM_SIZ_8b, 64, 32, 0,
-                            G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMASK, G_TX_NOMASK,
-                            G_TX_NOLOD, G_TX_NOLOD);
-        gSPVertex(gDisplayListHead++, (Gfx*)0x800E8840, 4, 0);
-        gSPDisplayList(gDisplayListHead++, (Gfx*)0xd008c78);
-        gDPLoadTextureBlock(gDisplayListHead++, (Gfx*)0x8018D4B0, G_IM_FMT_CI, G_IM_SIZ_8b, 64, 32, 0,
-                            G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMASK, G_TX_NOMASK,
-                            G_TX_NOLOD, G_TX_NOLOD);
-        gSPVertex(gDisplayListHead++, (Gfx*)0x800E8800, 4, 0);
-        gSPDisplayList(gDisplayListHead++, (Gfx*)0x0D008DA0);
-        gDPSetTextureLUT(gDisplayListHead++, G_TT_NONE);
-        gMatrixEffectCount += 1;
-    }
-}
-#endif
-
-#if 0
-RECOMP_PATCH void func_80068310(Player* player, UNUSED s8 arg1, UNUSED f32 arg2, s8 arg3, s8 arg4) {
-    UNUSED s32 stackPadding[16]; // huh?
-    Vec3f sp9C;
-    Vec3s sp94;
-
-    if (player->unk_258[20 + arg4].unk_01C == 1) {
-        sp9C[1] = player->unk_258[20 + arg4].unk_000[1];
-        sp9C[2] = player->pos[2] + (coss(player->unk_048[arg3]) * -10.0f);
-        sp9C[0] = player->pos[0] + (sins(player->unk_048[arg3]) * -10.0f);
-        sp94[0] = 0;
-        sp94[1] = player->unk_048[arg3];
-        sp94[2] = 0;
-        func_800652D4(sp9C, sp94, player->unk_258[20 + arg4].unk_00C * player->size);
-        gSPDisplayList(gDisplayListHead++, (Gfx*)0x0D008C90);
-        gDPLoadTLUT_pal256(gDisplayListHead++, (Gfx*)0x800E52D0);
-        gDPSetTextureLUT(gDisplayListHead++, G_TT_RGBA16);
-        gDPLoadTextureBlock(gDisplayListHead++, (Gfx*)0x8018D4B4, G_IM_FMT_CI, G_IM_SIZ_8b, 64, 32, 0,
-                            G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMASK, G_TX_NOMASK,
-                            G_TX_NOLOD, G_TX_NOLOD);
-        gSPVertex(gDisplayListHead++, (Gfx*)0x800E8880, 4, 0);
-        gSPDisplayList(gDisplayListHead++, (Gfx*)0xd008c78);
-        gDPLoadTextureBlock(gDisplayListHead++, (Gfx*)0x8018D4B8, G_IM_FMT_CI, G_IM_SIZ_8b, 64, 32, 0,
-                            G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMASK, G_TX_NOMASK,
-                            G_TX_NOLOD, G_TX_NOLOD);
-        gSPVertex(gDisplayListHead++, (Gfx*)0x800E88C0, 4, 0);
-        gSPDisplayList(gDisplayListHead++, (Gfx*)0x0D008DA0);
-        gDPSetTextureLUT(gDisplayListHead++, G_TT_NONE);
-        gMatrixEffectCount += 1;
-    }
 }
 #endif
