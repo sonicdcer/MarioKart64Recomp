@@ -1199,3 +1199,44 @@ RECOMP_PATCH void func_800A9C40(MenuItem* arg0) {
             break;
     }
 }
+
+// Right alignment of:
+// RACE DATA CANNOT BE SAVED FOR GHOST
+RECOMP_PATCH void func_800A70E8(MenuItem* arg0) {
+    s32 var_s0;
+    s32 temp_f6;
+    s32 alpha;
+    s32 loopIndex;
+    s32 stringIndex;
+
+    if (arg0->state == 1) {
+        // @recomp
+        gEXSetScissor(gDisplayListHead++, G_SC_NON_INTERLACE, G_EX_ORIGIN_LEFT, G_EX_ORIGIN_RIGHT, 0, 0, 0,
+                      SCREEN_HEIGHT);
+        gEXSetRectAlign(gDisplayListHead++, G_EX_ORIGIN_RIGHT, G_EX_ORIGIN_RIGHT, -(SCREEN_WIDTH) * 4, 0,
+                        -(SCREEN_WIDTH) * 4, 0);
+        gEXSetViewportAlign(gDisplayListHead++, G_EX_ORIGIN_RIGHT, -(SCREEN_WIDTH) * 4, 0);
+        gSPViewport(gDisplayListHead++, VIRTUAL_TO_PHYSICAL((void*) 0x802B8880));
+
+        var_s0 = get_string_width(D_800E7A34[0]) * 0.45f;
+        temp_f6 = get_string_width(D_800E7A34[1]) * 0.45f;
+        if (var_s0 < temp_f6) {
+            var_s0 = temp_f6;
+        }
+        gDisplayListHead =
+            draw_box(gDisplayListHead, 0x000000C0, 0x00000022, var_s0 + 0xC6, 0x00000039, 0, 0, 0, 0x00000096);
+        alpha = 0x180 - ((arg0->param1 % 32) * 8);
+        if (alpha >= 0x100) {
+            alpha = 0xFF;
+        }
+        gDPSetPrimColor(gDisplayListHead++, 0, 0, 0x00, 0x00, 0x00, alpha);
+        set_text_color(TEXT_RED);
+        for (loopIndex = 0x2C, stringIndex = 0; loopIndex < 0x40; loopIndex += 0xA, stringIndex++) {
+            print_text_mode_2(0x000000C0, loopIndex, D_800E7A34[stringIndex], 0, 0.45f, 0.45f);
+        }
+
+        // @recomp
+        gEXSetViewportAlign(gDisplayListHead++, G_EX_ORIGIN_NONE, 0, 0);
+        gEXSetRectAlign(gDisplayListHead++, G_EX_ORIGIN_NONE, G_EX_ORIGIN_NONE, 0, 0, 0, 0);
+    }
+}
