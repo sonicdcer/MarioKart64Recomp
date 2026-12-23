@@ -119,4 +119,7 @@ Building is not required to play this project, as prebuilt binaries (which do no
 * [MarioKart 64 Decompilation](https://github.com/n64decomp/mk64) for headers and some function definitions, used for making patches or some enhancements
 * [Ares emulator](https://github.com/ares-emulator/ares) for RSP vector instruction reference implementations, used in RSP recompilation
 
-Special thanks to [thecozies](https://github.com/thecozies) for designing and helping implement the launcher and config menus!
+## Special Thanks
+* [DingityDingus](https://www.instagram.com/dingitydingus) for allowing the use of his art.
+* [SlaveOfIDO](https://github.com/SlaveOfIDO) for contributing with lots of QoL improvements, romhack compatibility and website.
+* [thecozies](https://github.com/thecozies) for designing and helping implement the launcher and config menus!
