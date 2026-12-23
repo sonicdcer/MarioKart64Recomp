@@ -1259,7 +1259,8 @@ RECOMP_PATCH void func_8009D77C(s32 arg0, s32 arg1, s32 arg2) {
     (void)stackPadding0;
 
     // @recomp Extra frames to wait before the next menu is loaded.
-    u32 extraFrames = (gGamestate == 0) ? MENU_TRANSITION_EXTRA_FRAMES : 0;
+    // No extra frames for the START_MENU to avoid desynchronizing the intro demo sequence
+    u32 extraFrames = ((gGamestate == START_MENU_FROM_QUIT) && (gMenuSelection != START_MENU)) ? MENU_TRANSITION_EXTRA_FRAMES : 0;
 
     if ((gModeSelection == 0) || (gModeSelection == 1)) {
         var_t3 = D_8018E7E8[arg0].x;
