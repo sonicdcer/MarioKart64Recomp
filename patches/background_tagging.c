@@ -25,16 +25,18 @@ struct ObjectInterpData {
     s16 x, y;
 };
 struct ObjectInterpData prevObject[OBJECT_LIST_SIZE][SCREEN_MAX] = { 0 };
+static ScreenID sSnowflakeScreen = SCREEN_1P;
 
 // Snowflakes in the background (draw func)
-void func_800518F8_recomp(s32 objectIndex, s16 x, s16 y, ScreenID screen) {
-    // Search all recorded objects for the one we're drawing
+RECOMP_PATCH void func_800518F8(s32 objectIndex, s16 x, s16 y) {
+    UNUSED s32 pad[1];
+
+    ScreenID screen = sSnowflakeScreen; // @recomp: active screen
+
+    // @recomp: Search all recorded objects for the one we're drawing
     for (size_t i = 140; i < 190; i++) {
         if (objectIndex == prevObject[i][screen].objectIndex) {
-            // recomp_printf("Object coincidence: %d\n", objectIndex);
-            //  Coincidence!
-            //  Skip drawing the object this frame if it warped to the other side of the screen
-
+            // @recomp: Skip drawing the object this frame if it warped to the other side of the screen
             switch (screen) {
                 case SCREEN_1P:
                     if ((ABS(x - prevObject[i][screen].x) > SCREEN_WIDTH / 2) || (ABS(y - prevObject[i][screen].y) > SCREEN_HEIGHT / 2)) {
@@ -92,93 +94,26 @@ void func_800518F8_recomp(s32 objectIndex, s16 x, s16 y, ScreenID screen) {
         gEXPopMatrixGroup(gDisplayListHead++, G_MTX_MODELVIEW);
     }
 
-    // Save current cloud index and x position
+    // @recomp: Save current object index and position
     prevObject[objectIndex][screen].x = x;
     prevObject[objectIndex][screen].y = y;
     prevObject[objectIndex][screen].objectIndex = objectIndex;
 }
 
-// Background SnowFlakes in 1P
-RECOMP_PATCH void func_80051ABC(s16 arg0, s32 arg1) {
-    s32 i;
-    s32 objectIndex;
-    Object* object;
-    u32 margin = 0;
-
-    D_8018D228 = 0xFF;
-    gSPDisplayList(gDisplayListHead++, (Gfx*) 0x0D007A60);
-    if ((u8) D_8018D230 != 0) {
-        func_8004B414(255, 255, 255, 255);
-        for (i = 0; i < D_8018D1F0; i++) {
-            objectIndex = D_8018CC80[arg1 + i];
-            object = &gObjectList[objectIndex];
-            func_800519D4(objectIndex, object->unk_09C, arg0 - object->unk_09E);
-        }
-    } else {
-        func_8004B6C4(255, 255, 255);
-        for (i = 0; i < D_8018D1F0; i++) {
-            objectIndex = D_8018CC80[arg1 + i];
-            object = &gObjectList[objectIndex];
-
-            // @recomp: use custom function func_800518F8_recomp so we can pass the screen index
-            // func_800518F8(objectIndex, object->unk_09C, arg0 - object->unk_09E);
-            func_800518F8_recomp(objectIndex, object->unk_09C, arg0 - object->unk_09E, SCREEN_1P);
-        }
-    }
-}
-
-// Background SnowFlakes in 2P
-void func_80051C60_recomp(s16 arg0, s32 arg1, ScreenID screen) {
-    s16 var_s5;
-    s32 var_s0;
-    s32 objectIndex;
-    Object* object;
-
-    if (D_801658FE == 0) {
-        if (gCurrentCourseId == COURSE_KOOPA_BEACH) {
-            var_s5 = arg0;
-        } else if (gCurrentCourseId == COURSE_MOO_MOO_FARM) {
-            var_s5 = arg0 - 0x10;
-        } else if (gCurrentCourseId == COURSE_YOSHI_VALLEY) {
-            var_s5 = arg0 - 0x10;
-        } else {
-            var_s5 = arg0 + 0x10;
-        }
-    } else if (gCurrentCourseId == COURSE_KOOPA_BEACH) {
-        var_s5 = arg0 * 2;
-    } else {
-        var_s5 = arg0 + 0x20;
-    }
-    D_8018D228 = 0xFF;
-    gSPDisplayList(gDisplayListHead++, (Gfx*) 0x0D007A60 /* D_0D007A60*/);
-    if ((u8) D_8018D230 != 0) {
-        func_8004B414(0x000000FF, 0x000000FF, 0x000000FF, 0x000000FF);
-        for (var_s0 = 0; var_s0 < D_8018D1F0; var_s0++) {
-            objectIndex = D_8018CC80[arg1 + var_s0];
-            object = &gObjectList[objectIndex];
-            func_800519D4(objectIndex, object->unk_09C, (var_s5 - object->unk_09E) / 2);
-        }
-    } else {
-        func_8004B6C4(0x000000FF, 0x000000FF, 0x000000FF);
-        for (var_s0 = 0; var_s0 < D_8018D1F0; var_s0++) {
-            objectIndex = D_8018CC80[arg1 + var_s0];
-            object = &gObjectList[objectIndex];
-
-            // @recomp: use custom function func_800518F8_recomp so we can pass the screen index
-            // func_800518F8(objectIndex, object->unk_09C, (var_s5 - object->unk_09E) / 2);
-            func_800518F8_recomp(objectIndex, object->unk_09C, (var_s5 - object->unk_09E) / 2, screen);
-        }
-    }
-}
-
 // Background SnowFlakes in 2P TOP SCREEN
 RECOMP_PATCH void func_80052044(void) {
-    func_80051C60_recomp(240 - D_800DC5EC->cameraHeight, 0, SCREEN_2P_TOP);
+    // @recomp: draw for the top screen.
+    sSnowflakeScreen = SCREEN_2P_TOP;
+    func_80051C60(240 - D_800DC5EC->cameraHeight, 0);
+    sSnowflakeScreen = SCREEN_1P; // @recomp
 }
 
 // Background SnowFlakes in 2P BOTTOM SCREEN
 RECOMP_PATCH void func_80052080(void) {
-    func_80051C60_recomp(240 - D_800DC5F0->cameraHeight, D_8018D1F0, SCREEN_2P_BOTTOM);
+    // @recomp: draw for the bottom screen.
+    sSnowflakeScreen = SCREEN_2P_BOTTOM;
+    func_80051C60(240 - D_800DC5F0->cameraHeight, D_8018D1F0);
+    sSnowflakeScreen = SCREEN_1P; // @recomp
 }
 
 // =================== Code for the foreground snowflakes ===============
