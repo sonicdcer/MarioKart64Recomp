@@ -509,6 +509,9 @@ RECOMP_PATCH void render_player_one_1p_screen(void) {
         gCamera1Skipped = false;
     }
 
+    // @recomp
+    gEXSetViewportAspect(gDisplayListHead++, G_EX_ASPECT_STRETCH);
+    
     func_802A53A4();
     init_rdp();
     func_802A3730(D_800DC5EC);
@@ -548,6 +551,10 @@ RECOMP_PATCH void render_player_one_1p_screen(void) {
     render_item_boxes(D_800DC5EC);
     render_player_snow_effect(RENDER_SCREEN_MODE_1P_PLAYER_ONE);
     func_80058BF4();
+    
+    // @recomp
+    gEXSetViewportAspect(gDisplayListHead++, G_EX_ASPECT_AUTO);
+
     if (D_800DC5B8 != 0) {
         func_80058C20(RENDER_SCREEN_MODE_1P_PLAYER_ONE);
     }
@@ -736,6 +743,9 @@ RECOMP_PATCH void render_player_one_2p_screen_horizontal(void) {
         gCamera1Skipped = false;
     }
 
+    // @recomp
+    gEXSetViewportAspect(gDisplayListHead++, G_EX_ASPECT_STRETCH);
+
     func_802A51D4();
     gSPSetGeometryMode(gDisplayListHead++, G_SHADE | G_CULL_BACK | G_LIGHTING | G_SHADING_SMOOTH);
     init_rdp();
@@ -789,6 +799,9 @@ RECOMP_PATCH void render_player_one_2p_screen_horizontal(void) {
         render_hud(RENDER_SCREEN_MODE_2P_VERTICAL_PLAYER_ONE);
     }
     D_8015F788 += 1;
+
+    // @recomp
+    gEXSetViewportAspect(gDisplayListHead++, G_EX_ASPECT_AUTO);
 }
 #endif
 
@@ -817,6 +830,9 @@ RECOMP_PATCH void render_player_two_2p_screen_horizontal(void) {
                              G_EX_COMPONENT_SKIP);
         gCamera2Skipped = false;
     }
+
+    // @recomp
+    gEXSetViewportAspect(gDisplayListHead++, G_EX_ASPECT_STRETCH);
 
     func_802A52BC();
     gSPSetGeometryMode(gDisplayListHead++, G_SHADE | G_CULL_BACK | G_LIGHTING | G_SHADING_SMOOTH);
@@ -870,6 +886,9 @@ RECOMP_PATCH void render_player_two_2p_screen_horizontal(void) {
         render_hud(RENDER_SCREEN_MODE_2P_VERTICAL_PLAYER_TWO);
     }
     D_8015F788 += 1;
+
+    // @recomp
+    gEXSetViewportAspect(gDisplayListHead++, G_EX_ASPECT_AUTO);
 }
 #endif
 
