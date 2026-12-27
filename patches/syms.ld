@@ -78,3 +78,4 @@ recomp_set_multiplayer_min_max_three_players = 0x8F000108;
 recomp_set_multiplayer_min_max_four_players = 0x8F00010C;
 recomp_check_player_assignment_cancelled = 0x8F000110;
 recomp_run_ui_callbacks = 0x8F000114;
+recomp_set_rumble = 0x8F000118;
