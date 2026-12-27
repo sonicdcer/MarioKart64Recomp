@@ -1,5 +1,6 @@
 #include "patches.h"
 #include "sound.h"
+#include "ui_funcs.h"
 
 #define GFX_POOL_EXTENDED_SIZE (GFX_POOL_SIZE * 0x10)
 
@@ -29,6 +30,8 @@ RECOMP_PATCH void config_gfx_pool(void) {
     } else {
         // recomp_printf("gRecompFrameCounter: %d\n", gRecompFrameCounter);
     }
+
+    recomp_run_ui_callbacks();
 }
 
 #if 1
