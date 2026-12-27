@@ -380,7 +380,7 @@ void zelda64::init_config() {
     }
 
     recompui::config::GeneralTabOptions general_options{};
-    general_options.has_rumble_strength = false;
+    general_options.has_rumble_strength = true;
     general_options.has_gyro_sensitivity = false;
     general_options.has_mouse_sensitivity = false;
 

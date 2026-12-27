@@ -691,6 +691,7 @@ int main(int argc, char** argv) {
     REGISTER_FUNC(recomp_get_bgm_volume);
     REGISTER_FUNC(recomp_get_gyro_deltas);
     REGISTER_FUNC(recomp_get_mouse_deltas);
+    REGISTER_FUNC(recomp_set_rumble);
 
     recompui::register_ui_exports();
     recomputil::register_data_api_exports();

@@ -66,6 +66,15 @@ extern "C" void recomp_get_mouse_deltas(uint8_t* rdram, recomp_context* ctx) {
     recompinput::get_mouse_deltas(x_out, y_out);
 }
 
+extern "C" void recomp_set_rumble(uint8_t* rdram, recomp_context* ctx) {
+    s32 player = _arg<0, s32>(rdram, ctx);
+    s32 enabled = _arg<1, s32>(rdram, ctx);
+
+    if (player >= 0 && player < 4) {
+        recompinput::set_rumble(player, enabled != 0);
+    }
+}
+
 extern "C" void recomp_powf(uint8_t* rdram, recomp_context* ctx) {
     float a = _arg<0, float>(rdram, ctx);
     float b = ctx->f14.fl; //_arg<1, float>(rdram, ctx);
