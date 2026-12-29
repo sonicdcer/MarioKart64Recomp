@@ -576,10 +576,12 @@ Gfx* drawBackground(Gfx* displayListHead, s8 arg1, s32 arg2, s32 arg3, s32 arg4,
     return displayListHead;
 }
 
-Gfx* RenderMenuTextures(Gfx* arg0, MenuTexture* arg1, s32 column, s32 row) {
+RECOMP_PATCH Gfx* render_menu_textures(Gfx* arg0, MenuTexture* arg1, s32 column, s32 row) {
     MenuTexture* temp_v0;
     u8* temp_v0_3;
     s8 var_s4;
+    // @recomp: determine if background is rendered
+    bool isBackground = (arg1 == gMenuTexturesBackground[0]) || (arg1 == gMenuTexturesBackground[1]);
 
     temp_v0 = segmented_to_virtual_dupe(arg1);
     while (temp_v0->textureData != NULL) {
@@ -608,9 +610,15 @@ Gfx* RenderMenuTextures(Gfx* arg0, MenuTexture* arg1, s32 column, s32 row) {
         temp_v0_3 = (u8*) func_8009B8C4(temp_v0->textureData);
         if (temp_v0_3 != 0) {
             if (D_8018E7AC[4] != 4) {
-                arg0 = RenderBackground(arg0, var_s4, 0x00000400, 0x00000400, 0, 0, temp_v0->width, temp_v0->height,
-                                        temp_v0->dX + column, temp_v0->dY + row, temp_v0_3, temp_v0->width,
-                                        temp_v0->height);
+                if (isBackground) {
+                    arg0 = RenderBackground(arg0, var_s4, 0x00000400, 0x00000400, 0, 0, temp_v0->width,
+                                            temp_v0->height, temp_v0->dX + column, temp_v0->dY + row, temp_v0_3,
+                                            temp_v0->width, temp_v0->height);
+                } else {
+                    arg0 = func_80095E10(arg0, var_s4, 0x00000400, 0x00000400, 0, 0, temp_v0->width, temp_v0->height,
+                                         temp_v0->dX + column, temp_v0->dY + row, temp_v0_3, temp_v0->width,
+                                         temp_v0->height);
+                }
             } else {
                 arg0 = func_800987D0(arg0, 0U, 0U, temp_v0->width, temp_v0->height, temp_v0->dX + column,
                                      temp_v0->dY + row, temp_v0_3, temp_v0->width, temp_v0->height);
