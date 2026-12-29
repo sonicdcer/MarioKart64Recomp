@@ -484,7 +484,6 @@ RECOMP_PATCH void handle_menus_with_pri_arg(s32 priSpecial) {
 }
 
 #if 1
-Gfx* RenderMenuTextures(Gfx* arg0, MenuTexture* arg1, s32 column, s32 row);
 RECOMP_PATCH void render_menus(MenuItem* arg0) {
     s32 var_a1 = 0;
     s32 var_v1 = 0;
@@ -551,7 +550,7 @@ RECOMP_PATCH void render_menus(MenuItem* arg0) {
                 func_800A0EB8(arg0, arg0->type - 0xD8);
                 break;
             case MENU_ITEM_UI_START_BACKGROUND:
-                gDisplayListHead = RenderMenuTextures(
+                gDisplayListHead = render_menu_textures(
                     gDisplayListHead, gMenuTexturesBackground[has_unlocked_extra_mode()], arg0->column, arg0->row);
                 break;
             case MENU_ITEM_UI_LOGO_AND_COPYRIGHT:
