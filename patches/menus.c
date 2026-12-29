@@ -484,7 +484,6 @@ RECOMP_PATCH void handle_menus_with_pri_arg(s32 priSpecial) {
 }
 
 #if 1
-Gfx* func_8009BC9C_2(Gfx* arg0, MenuTexture* arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, MenuItem* item);
 Gfx* RenderMenuTextures(Gfx* arg0, MenuTexture* arg1, s32 column, s32 row);
 RECOMP_PATCH void render_menus(MenuItem* arg0) {
     s32 var_a1 = 0;
@@ -609,8 +608,8 @@ RECOMP_PATCH void render_menus(MenuItem* arg0) {
             case MAIN_MENU_BACKGROUND:
             case CHARACTER_SELECT_BACKGROUND:
             case COURSE_SELECT_BACKGROUND:
-                gDisplayListHead = func_8009BC9C_2(gDisplayListHead, gMenuTexturesBackground[has_unlocked_extra_mode()],
-                                                   arg0->column, arg0->row, 3, 0, arg0);
+                gDisplayListHead = func_8009BC9C(gDisplayListHead, gMenuTexturesBackground[has_unlocked_extra_mode()],
+                                                 arg0->column, arg0->row, 3, 0);
                 break;
             case MENU_ITEM_UI_GAME_SELECT:
                 gDisplayListHead =
@@ -627,7 +626,7 @@ RECOMP_PATCH void render_menus(MenuItem* arg0) {
             case MENU_ITEM_UI_OK:
                 func_800A8564(arg0);
                 gDisplayListHead =
-                    func_8009BC9C_2(gDisplayListHead, D_0200487C, arg0->column, arg0->row, 2, arg0->param1, NULL);
+                    func_8009BC9C(gDisplayListHead, D_0200487C, arg0->column, arg0->row, 2, arg0->param1);
                 break;
             case MAIN_MENU_OPTION_GFX:
             case MAIN_MENU_DATA_GFX:
@@ -645,8 +644,8 @@ RECOMP_PATCH void render_menus(MenuItem* arg0) {
                     }
                 }
                 var_v1 = arg0->type - 0xA;
-                gDisplayListHead = func_8009BC9C_2(gDisplayListHead, D_800E8254[var_v1], arg0->column, arg0->row, 2,
-                                                   arg0->param1, NULL);
+                gDisplayListHead = func_8009BC9C(gDisplayListHead, D_800E8254[var_v1], arg0->column, arg0->row, 2,
+                                                 arg0->param1);
                 break;
             case MAIN_MENU_50CC:
             case MAIN_MENU_100CC:
@@ -746,7 +745,7 @@ RECOMP_PATCH void render_menus(MenuItem* arg0) {
             case CHARACTER_SELECT_MENU_OK:
                 func_800A8564(arg0);
                 gDisplayListHead =
-                    func_8009BC9C_2(gDisplayListHead, D_02004B74, arg0->column, arg0->row, 2, arg0->param1, NULL);
+                    func_8009BC9C(gDisplayListHead, D_02004B74, arg0->column, arg0->row, 2, arg0->param1);
                 break;
             case CHARACTER_SELECT_MENU_MARIO:
             case CHARACTER_SELECT_MENU_LUIGI:
@@ -797,7 +796,7 @@ RECOMP_PATCH void render_menus(MenuItem* arg0) {
             case COURSE_SELECT_OK:
                 func_800A8564(arg0);
                 gDisplayListHead =
-                    func_8009BC9C_2(gDisplayListHead, D_02004E80, arg0->column, arg0->row, 2, arg0->param1, NULL);
+                    func_8009BC9C(gDisplayListHead, D_02004E80, arg0->column, arg0->row, 2, arg0->param1);
                 break;
             case MENU_ITEM_TYPE_065:
             case MENU_ITEM_TYPE_066:
@@ -1075,7 +1074,7 @@ RECOMP_PATCH void render_menus(MenuItem* arg0) {
 #endif
 
 #if 1
-Gfx* func_8009BC9C_2(Gfx* arg0, MenuTexture* arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, MenuItem* item) {
+RECOMP_PATCH Gfx* func_8009BC9C(Gfx* arg0, MenuTexture* arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
     MenuTexture* var_s0;
     u8* temp_v0_3;
 
@@ -1100,22 +1099,9 @@ Gfx* func_8009BC9C_2(Gfx* arg0, MenuTexture* arg1, s32 arg2, s32 arg3, s32 arg4,
                                          var_s0->dY + arg3, temp_v0_3, var_s0->width, var_s0->height, arg5);
                     break;
                 case 3:
-                    // Background
-                    if (item == NULL)
-                        goto defaultDraw;
-                    switch (item->type) {
-                        case 35:
-                        case 36:
-                        case 37:
-                            arg0 = drawBackground(arg0, 0, 0, 0, var_s0->width, var_s0->height, var_s0->dX + arg2,
-                                                  var_s0->dY + arg3, temp_v0_3, var_s0->width, var_s0->height);
-                            break;
-                        default:
-                        defaultDraw:
-                            arg0 = func_80097A14(arg0, 0, 0, 0, var_s0->width, var_s0->height, var_s0->dX + arg2,
-                                                 var_s0->dY + arg3, temp_v0_3, var_s0->width, var_s0->height);
-                            break;
-                    }
+                    // @recomp: only used for the menu backgrounds
+                    arg0 = drawBackground(arg0, 0, 0, 0, var_s0->width, var_s0->height, var_s0->dX + arg2,
+                                          var_s0->dY + arg3, temp_v0_3, var_s0->width, var_s0->height);
                     break;
                 case 4:
                     arg0 = func_80097274(arg0, 0, 0x00000400, 0x00000400, 0, 0, var_s0->width, var_s0->height,
